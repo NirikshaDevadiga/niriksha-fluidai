@@ -20,13 +20,13 @@ jobs:
           password: ${{ secrets.DOCKER_PASSWORD }}
 
       - name: Build Docker image
-        run: docker build -t NirikshaDevadiga/niriksha-fluidai:${{ github.sha }} ./app
+        run: docker build -t nirikshadevadiga/niriksha-fluidai:${{ github.sha }} ./app
 
       - name: Push Docker image
-        run: docker push NirikshaDevadiga/niriksha-fluidai:${{ github.sha }}
+        run: docker push nirikshadevadiga/niriksha-fluidai:${{ github.sha }}
 
       - name: Deploy to Kubernetes
-        run: kubectl set image deployment/backend backend=YOUR_USERNAME/niriksha-fluidai:${{ github.sha }} -n niriksha-fluidai
+        run: kubectl set image deployment/backend backend=nirikshadevadiga/niriksha-fluidai:${{ github.sha }} -n niriksha-fluidai
 
       - name: Check deployment
         run: kubectl rollout status deployment/backend -n niriksha-fluidai
