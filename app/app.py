@@ -16,7 +16,7 @@ def database_connection():
 
 @app.route("/")
 def home():
-    return "FluidAI Assignment. Hello from my Kubernetes application!"
+    return "FluidAI Assignment. Hello from my Kubernetes application! - Repeated"
 
 
 @app.route("/health")
