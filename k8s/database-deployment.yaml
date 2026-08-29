@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: database
+  namespace: niriksha-fluidai
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: database
+  template:
+    metadata:
+      labels:
+        app: database
+    spec:
+      containers:
+        - name: database
+          image: postgres:16
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              value: niriksha-fluidai
+            - name: POSTGRES_USER
+              value: niriksha-fluidai
+            - name: POSTGRES_PASSWORD
+              value: niriksha-fluidai
